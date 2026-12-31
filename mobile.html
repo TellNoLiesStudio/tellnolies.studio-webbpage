@@ -1,0 +1,725 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Tell No Lies Studio</title>
+    <meta name="description"
+          content="Tell No Lies Studio — small indie game development studio creating Desktop Dragon.">
+
+    <link rel="stylesheet" href="colors.css">
+    <link rel="stylesheet" href="mobile.css">
+
+    <link rel="icon"
+          href="Images/TellNoLies_Logo_Icon-32x32.png"
+          sizes="32x32"
+          type="image/png">
+
+    <link rel="icon"
+          href="Images/TellNoLies_Logo_Icon-48x48.png"
+          sizes="48x48"
+          type="image/png">
+
+    <link rel="icon"
+          href="Images/TellNoLies_Logo_Icon.ico"
+          type="image/x-icon">
+
+    <link rel="apple-touch-icon"
+          href="Images/TellNoLies_Logo_Icon-180x180.png">
+
+    <script>
+        (function () {
+            const isPC = window.matchMedia(
+                "(min-width: 768px) or (pointer: fine)"
+            ).matches;
+
+            if (isPC && !window.location.pathname.endsWith("/index.html")) {
+                window.location.replace("index.html");
+            }
+        })();
+    </script>
+</head>
+
+<body>
+
+    <!-- HOME / MAIN MENU -->
+
+    <main id="homeScreen" class="homeScreen">
+
+        <div class="homeContent">
+
+            <img src="Images/TellNoLies_Logo_white.png"
+                 alt="Tell No Lies Studio"
+                 class="homeLogo">
+
+            <p class="homeIntro">
+                <span data-content="home.intro"></span>
+                <span class="greenText"
+                      data-content="home.introHighlight"></span>
+            </p>
+
+            <nav class="mainNavigation" aria-label="Main navigation">
+
+                <button class="menuCard" onclick="showPage('gamesPage')">
+                    <span class="menuCardText">
+                        <strong data-content="home.gamesButton"></strong>
+                        <small data-content="home.gamesButtonDescription"></small>
+                    </span>
+                    <span class="menuArrow" aria-hidden="true">→</span>
+                </button>
+
+                <button class="menuCard" onclick="showPage('aboutPage')">
+                    <span class="menuCardText">
+                        <strong data-content="home.aboutButton"></strong>
+                        <small data-content="home.aboutButtonDescription"></small>
+                    </span>
+                    <span class="menuArrow" aria-hidden="true">→</span>
+                </button>
+
+                <button class="menuCard" onclick="showPage('communityPage')">
+                    <span class="menuCardText">
+                        <strong data-content="home.newsButton"></strong>
+                        <small data-content="home.newsButtonDescription"></small>
+                    </span>
+                    <span class="menuArrow" aria-hidden="true">→</span>
+                </button>
+
+            </nav>
+
+            <div class="homeTrailer">
+
+                <h2 data-content="home.peekHeading"></h2>
+
+                <div class="videoFrame">
+                    <iframe src="https://www.youtube-nocookie.com/embed/0FSDke4OUo4?autoplay=0&amp;mute=1"
+                            title="Desktop Dragon Trailer"
+                            loading="lazy"
+                            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                    </iframe>
+                </div>
+
+                <div class="videoCaption">
+                    <span data-content="home.videoCaption"></span>
+
+                    <a href="https://www.youtube.com/watch?v=0FSDke4OUo4"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       data-content="home.watchButton"></a>
+                </div>
+
+            </div>
+
+            <div class="homeSocials">
+
+                <a href="https://discord.com/invite/7M9KZndhWm"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   data-content="home.discordLink"></a>
+
+                <a href="https://www.youtube.com/@TellNoLies_studio"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   data-content="home.youtubeLink"></a>
+
+                <button onclick="copyEmail()"
+                        data-content="home.emailLink"></button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- SHARED HEADER -->
+
+    <header id="pageHeader" class="pageHeader" hidden>
+
+        <a href="#"
+           class="headerBrand"
+           onclick="showHome(); return false;"
+           aria-label="Return to home">
+
+            <img src="Images/TellNoLies_Logo_white.png"
+                 alt="Tell No Lies Studio">
+
+        </a>
+
+        <button class="backToMenu" onclick="showHome()">
+            <span aria-hidden="true">☰</span>
+            <span data-content="general.menuButton"></span>
+        </button>
+
+    </header>
+
+
+    <!-- OUR GAMES -->
+
+    <section id="gamesPage" class="mobilePage" hidden>
+
+        <article class="contentCard gameShowcase">
+
+            <div class="gameArt">
+
+                <img src="Images/DesktopDragonBonsaiLogo.png"
+                     alt="Desktop Dragon"
+                     class="gameLogo">
+
+                <div class="gameTrailer">
+
+                    <div class="videoHeading">
+                        <h3 data-content="games.trailerHeading"></h3>
+                        <span data-content="games.trailerLabel"></span>
+                    </div>
+
+                    <div class="videoFrame">
+                        <iframe src="https://www.youtube-nocookie.com/embed/0FSDke4OUo4?autoplay=0&amp;mute=1"
+                                title="Desktop Dragon Newest Addition"
+                                loading="lazy"
+                                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="gameDescription">
+
+                <span class="eyebrow"
+                      data-content="games.gameLabel"></span>
+
+                <h2 data-content="games.heading"
+                    data-content-html="true"></h2>
+
+                <p data-content="games.description1"></p>
+                <p data-content="games.description2"></p>
+                <p data-content="games.description3"></p>
+
+                <div class="gameDetails">
+
+                    <div class="gameFacts">
+
+                        <div class="statusCard">
+                            <strong data-content="games.developmentLabel"></strong>
+                            <span data-content="games.developmentStatus"></span>
+                        </div>
+
+                        <div class="statusCard">
+                            <strong data-content="games.releaseLabel"></strong>
+                            <span data-content="games.releaseStatus"></span>
+                        </div>
+
+                    </div>
+
+                    <img src="Images/PaintDragonTeen.png"
+                         alt=""
+                         class="gameDragon"
+                         loading="lazy">
+
+                </div>
+
+                <div class="gameLinks">
+
+                    <a href="https://store.steampowered.com/app/3586770/Desktop_Dragon/"
+                       class="primaryButton"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       data-content="games.steamButton"></a>
+
+                    <a href="https://discord.com/invite/7M9KZndhWm"
+                       class="secondaryButton"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       data-content="games.discordButton"></a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- ABOUT US -->
+
+    <section id="aboutPage" class="mobilePage" hidden>
+
+        <div class="peopleStack">
+
+            <!-- ELSY -->
+
+            <details class="personCard" id="card1">
+
+                <summary class="personHeader">
+
+                    <img src="Images/Elsy_headshot.jpg"
+                         alt="Elsy Lust"
+                         class="personPhoto">
+
+                    <span class="personHeading">
+                        <strong data-content="about.elsyName"></strong>
+                        <span data-content="about.elsyRole"></span>
+                        <span class="personJoke"
+                              data-content="about.elsyFunFact"></span>
+                    </span>
+
+                    <span class="expandIcon" aria-hidden="true">+</span>
+
+                </summary>
+
+                <div class="personBody">
+
+                    <p data-content="about.elsyBio1"></p>
+                    <p data-content="about.elsyBio2"></p>
+
+                    <div class="buttonRow">
+
+                        <button class="smallButton"
+                                onclick="copyEmailElsy()"
+                                data-content="about.mailButton"></button>
+
+                        <a class="smallButton"
+                           href="https://www.linkedin.com/in/elsy-lust/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           data-content="about.linkedInButton"></a>
+
+                    </div>
+
+                </div>
+
+            </details>
+
+
+            <!-- JASMINE -->
+
+            <details class="personCard" id="card2">
+
+                <summary class="personHeader">
+
+                    <img src="Images/Jasmine_headshot.jpg"
+                         alt="Jasmine Persson"
+                         class="personPhoto">
+
+                    <span class="personHeading">
+                        <strong data-content="about.jasmineName"></strong>
+                        <span data-content="about.jasmineRole"></span>
+                        <span class="personJoke"
+                              data-content="about.jasmineFunFact"></span>
+                    </span>
+
+                    <span class="expandIcon" aria-hidden="true">+</span>
+
+                </summary>
+
+                <div class="personBody">
+
+                    <p data-content="about.jasmineBio1"></p>
+                    <p data-content="about.jasmineBio2"></p>
+
+                    <div class="buttonRow">
+
+                        <button class="smallButton"
+                                onclick="copyEmailJasmine()"
+                                data-content="about.mailButton"></button>
+
+                        <a class="smallButton"
+                           href="https://www.artstation.com/jasminepersson6"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           data-content="about.artStationButton"></a>
+
+                        <a class="smallButton"
+                           href="https://www.linkedin.com/in/jasmine-persson-540567291/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           data-content="about.linkedInButton"></a>
+
+                    </div>
+
+                </div>
+
+            </details>
+
+
+            <!-- INTERNSHIP -->
+
+            <details class="personCard internshipCard" id="card3">
+
+                <summary class="personHeader">
+
+                    <span class="internIcon" aria-hidden="true">✦</span>
+
+                    <span class="personHeading">
+                        <strong data-content="about.internshipHeading"></strong>
+                        <span data-content="about.internshipSubtitle"></span>
+                    </span>
+
+                    <span class="expandIcon" aria-hidden="true">+</span>
+
+                </summary>
+
+                <div class="personBody">
+
+                    <p data-content="about.internshipText1"></p>
+                    <p data-content="about.internshipText2"></p>
+
+                    <button class="primaryButton fullButton"
+                            onclick="copyEmail()"
+                            data-content="about.getInTouchButton"></button>
+
+                </div>
+
+            </details>
+
+        </div>
+
+
+        <!-- STUDIO VALUES -->
+
+        <div class="studioValues">
+
+            <div class="sectionHeading">
+
+                <p class="studioEyebrow"
+                   data-content="about.studioEyebrow"></p>
+
+                <h2 data-content="about.valuesHeading"
+                    data-content-html="true"></h2>
+
+                <p data-content="about.valuesIntro"></p>
+
+            </div>
+
+            <article class="valueCard visionCard">
+
+                <span class="valueIcon" aria-hidden="true">✦</span>
+
+                <div>
+                    <h3 data-content="about.visionHeading"></h3>
+                    <p data-content="about.visionText"></p>
+                </div>
+
+            </article>
+
+            <div class="studioPillars">
+
+                <article class="valueCard">
+
+                    <span class="valueIcon" aria-hidden="true">🔍</span>
+
+                    <div>
+                        <h3 data-content="about.transparencyHeading"></h3>
+                        <p data-content="about.transparencyText"></p>
+                    </div>
+
+                </article>
+
+                <article class="valueCard">
+
+                    <span class="valueIcon" aria-hidden="true">🧑‍🤝‍🧑</span>
+
+                    <div>
+                        <h3 data-content="about.wellbeingHeading"></h3>
+                        <p data-content="about.wellbeingText"></p>
+                    </div>
+
+                </article>
+
+                <article class="valueCard">
+
+                    <span class="valueIcon" aria-hidden="true">🎨</span>
+
+                    <div>
+                        <h3 data-content="about.emotionalGamesHeading"></h3>
+                        <p data-content="about.emotionalGamesText"></p>
+                    </div>
+
+                </article>
+
+                <article class="valueCard">
+
+                    <span class="valueIcon" aria-hidden="true">🤝</span>
+
+                    <div>
+                        <h3 data-content="about.playersHeading"></h3>
+                        <p data-content="about.playersText"></p>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- NEWS & COMMUNITY -->
+
+    <section id="communityPage" class="mobilePage" hidden>
+
+        <div class="newsColumn">
+
+            <h2 class="columnTitle" data-content="news.heading"></h2>
+
+            <!-- STEAM -->
+
+            <article class="newsCard">
+
+                <div class="newsHeader">
+                    <h3 data-content="news.steamHeading"></h3>
+
+                    <a href="https://store.steampowered.com/app/3586770/Desktop_Dragon/"
+                       class="newsButton"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       data-content="news.steamButton"></a>
+                </div>
+
+                <div class="newsBody">
+                    <p data-content="news.steamText1"></p>
+                    <p data-content="news.steamText2"></p>
+                </div>
+
+            </article>
+
+
+            <!-- INTERNSHIP -->
+
+            <article class="newsCard">
+
+                <div class="newsHeader">
+                    <h3 data-content="news.internshipHeading"></h3>
+
+                    <button class="newsButton" onclick="copyEmail()">
+                        Mail
+                    </button>
+                </div>
+
+                <div class="newsBody">
+                    <p data-content="news.internshipText1"></p>
+                    <p data-content="news.internshipText2"></p>
+                </div>
+
+            </article>
+
+
+            <!-- THIRD NEWS ITEM: PRESERVED FROM DESKTOP -->
+
+            <article class="newsCard">
+
+                <div class="newsHeader">
+                    <h3 data-content="news.placeholderHeading"></h3>
+
+                    <button class="newsButton" onclick="copyEmail()">
+                        Mail
+                    </button>
+                </div>
+
+                <div class="newsBody">
+                    <p data-content="news.placeholderText1"></p>
+                    <p data-content="news.placeholderText2"></p>
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <!-- COMMUNITY SHOWCASE -->
+
+        <div class="communityShowcase">
+
+            <div class="communityHeading">
+
+                <span class="communityLabel"
+                      data-content="community.label"></span>
+
+                <h2 data-content="community.heading"
+                    data-content-html="true"></h2>
+
+                <p data-content="community.intro"></p>
+
+            </div>
+
+            <div class="communityFeatures">
+
+                <article class="communityFeature">
+                    <span class="communityFeatureIcon" aria-hidden="true">✦</span>
+                    <h3 data-content="community.feature1Heading"></h3>
+                    <p data-content="community.feature1Text"></p>
+                </article>
+
+                <article class="communityFeature">
+                    <span class="communityFeatureIcon" aria-hidden="true">✎</span>
+                    <h3 data-content="community.feature2Heading"></h3>
+                    <p data-content="community.feature2Text"></p>
+                </article>
+
+                <article class="communityFeature">
+                    <span class="communityFeatureIcon" aria-hidden="true">♥</span>
+                    <h3 data-content="community.feature3Heading"></h3>
+                    <p data-content="community.feature3Text"></p>
+                </article>
+
+            </div>
+
+            <div class="communityInvite">
+
+                <div class="communityInviteText">
+                    <h3 data-content="community.inviteHeading"></h3>
+                    <p data-content="community.inviteText"></p>
+                </div>
+
+                <a href="https://discord.com/invite/7M9KZndhWm"
+                   class="communityJoinButton"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   data-content="community.joinButton"></a>
+
+            </div>
+
+            <img src="Images/Paint Baby Key art Dragon.png"
+                 alt="A little Desktop Dragon"
+                 class="communityShowcaseDragon"
+                 loading="lazy">
+
+        </div>
+
+    </section>
+
+
+    <!-- EMAIL CONFIRMATION -->
+
+    <div id="emailMessage"
+         class="emailMessage"
+         role="status"
+         aria-live="polite"></div>
+
+
+    <!-- SHARED CONTENT -->
+
+    <script src="content.js"></script>
+
+    <script>
+        function getContentValue(path) {
+            return path.split(".").reduce(
+                (value, key) => value == null ? undefined : value[key],
+                siteContent
+            );
+        }
+
+        function applySiteContent() {
+            document.querySelectorAll("[data-content]").forEach(element => {
+                const path = element.dataset.content;
+                const value = getContentValue(path);
+
+                if (value === undefined) {
+                    console.warn("Missing site content:", path);
+                    return;
+                }
+
+                if (element.dataset.contentHtml === "true") {
+                    element.innerHTML = value;
+                } else {
+                    element.textContent = value;
+                }
+            });
+        }
+
+        applySiteContent();
+    </script>
+
+
+    <!-- NAVIGATION & EMAIL -->
+
+    <script>
+        const homeScreen = document.getElementById("homeScreen");
+        const pageHeader = document.getElementById("pageHeader");
+        const pages = document.querySelectorAll(".mobilePage");
+
+        function showHome() {
+            pages.forEach(page => page.hidden = true);
+
+            homeScreen.hidden = false;
+            pageHeader.hidden = true;
+
+            window.scrollTo(0, 0);
+        }
+
+        function showPage(pageId) {
+            const selectedPage = document.getElementById(pageId);
+
+            if (!selectedPage) return;
+
+            homeScreen.hidden = true;
+
+            pages.forEach(page => {
+                page.hidden = page !== selectedPage;
+            });
+
+            pageHeader.hidden = false;
+
+            window.scrollTo(0, 0);
+        }
+
+        function copyAddress(email) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(email)
+                    .then(() => showEmailMessage("Email copied to clipboard!"))
+                    .catch(() => showEmailMessage(email));
+            } else {
+                showEmailMessage(email);
+            }
+        }
+
+        function copyEmail() {
+            copyAddress(siteContent.contact.email);
+        }
+
+        function copyEmailElsy() {
+            copyAddress(siteContent.contact.elsyEmail);
+        }
+
+        function copyEmailJasmine() {
+            copyAddress(siteContent.contact.jasmineEmail);
+        }
+
+        function showEmailMessage(message) {
+            const box = document.getElementById("emailMessage");
+
+            box.textContent = message;
+            box.classList.add("visible");
+
+            clearTimeout(showEmailMessage.timer);
+
+            showEmailMessage.timer = setTimeout(() => {
+                box.classList.remove("visible");
+            }, 3000);
+        }
+
+        // Keep only one biography expanded at a time.
+        const personCards = document.querySelectorAll(".personCard");
+
+        personCards.forEach(card => {
+            card.addEventListener("toggle", () => {
+                if (!card.open) return;
+
+                personCards.forEach(otherCard => {
+                    if (otherCard !== card) otherCard.open = false;
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

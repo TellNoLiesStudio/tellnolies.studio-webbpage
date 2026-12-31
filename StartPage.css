@@ -1,501 +1,1411 @@
-body, html{
-    height: 100%;
+/* =========================================
+   GENERAL PAGE SETUP
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
     width: 100%;
+    height: 100%;
     margin: 0;
     padding: 0;
-
-    display: flex;
-    flex-direction: row; /* left-right layout */
-    overflow: hidden;    /* prevent scrolling */
-    
+    overflow: hidden;
 }
 
-#StartSection, #AboutUsSection, #NewsSection{
-    /* Ensure the section takes the full viewport height */
-    height: 100%;
-    width: 100%;
-    margin: 0;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    display: none;
-}
-#StartSection {
-    display: flex;
-    flex-direction: column;
-    justify-content: center; /* center vertically */
-    align-items: center;     /* center horizontally */
-    width: 66%;          /* left 2/3 */
-    height: 100%;
-    order: 1; /* appears before menuBox visually */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-page-bg);
+    color: var(--color-black);
 }
 
+button,
+a {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =========================================
+   PARALLAX BACKGROUND
+========================================= */
 
 .backgroundImage {
-    position: fixed; /* Fixed position to cover the entire viewport */
-    top: 0;
-    left: 0;
+    position: fixed;
+    inset: 0;
     width: 100%;
     height: 100%;
-    z-index: -1; /* Move the container to the absolute back */
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
 }
 
-/* Style for each layer image */
-.backgroundImage .layer {
-    position: absolute; /* Position each image absolutely within .backgroundImage */
-    top: 0;
-    left: 0;
+    .backgroundImage .layer {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        pointer-events: none;
+        transform: scale(1.1);
+        transform-origin: center;
+    }
+
+
+/* =========================================
+   PAGE SECTIONS
+========================================= */
+
+.page-section {
+    position: relative;
+    z-index: 1;
+    display: none;
     width: 100%;
-    height: 100%;
-    object-fit: cover; /* Ensure images cover the entire container */
-    pointer-events: none; /* Ensure images don't capture mouse events */
-    transform: scale(1.1); /* Scale the image slightly larger than the container */
-    transform-origin: center; /* Ensure scale transformation originates from the center */
+    height: 100vh;
+    overflow: hidden;
 }
 
-.menuBox {
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: 33.333%;
-	max-width: 500px; 
-    height: 100%;
-    background-color: rgb(30,30,30);
-    padding: 1%;
-    z-index: 10;
-    transform: translateX(0); /* start at 0 */
-    transition: transform 0.5s ease; 
-}
-.menuBox.hidden {
-     transform: translateX(100%); /* slide out to right */
-}
-
-.menuToggleButton {
-    position: fixed;
-    top: 10%;             /* vertically centered */
-    right: 10px;          /* 10px from right edge */
-    transform: translateY(-50%);
-    width: 60px;
-    height: 60px;
-    background-color: rgb(30,30,30);
-    color: white;
-    font-size: 2.5em;
-    display: none;        /* hidden by default */
+#StartSection {
+    width: 66.666%;
     justify-content: center;
     align-items: center;
-    cursor: pointer;
-    z-index: 20;          /* above everything */
-    border-radius: 10px;
-	border: 2px solid white;
-    text-align: center;
-    line-height: 50px;
-    transition: background 0.3s;
 }
 
-.menuToggleButton:hover {
-    background-color: rgb(50,50,50);
-}
-
-.pictureBox {
-	position: fixed;
-    display: flex;
-    justify-content: center;
+#GamesSection,
+#AboutUsSection,
+#NewsSection {
+    flex-direction: column;
     align-items: center;
-    height: 100%;
-    width: 100%;
-    /*background-color: rgb(0, 143, 190);*/
+    justify-content: center;
+    padding: 25px 85px 25px 35px;
 }
 
-.menu {
+.centerBox {
     position: relative;
     width: 100%;
-    height: 60%;
-    
-    display: flex;             /* enable flexbox */
-    flex-direction: column;    /* stack items vertically */
-  /* vertical centering */
-
-    padding-right: 2%;         /* optional: some space from the edge */
-}
-.introText {
-    color: white;
-    font-size: clamp(24px, 2vw, 42px);
-    margin: 0;
-    text-align: center;  /* centers the text */
+    max-width: 1250px;
+    margin: 0 auto;
 }
 
-.showcase {
-    margin-top: auto;         /* push showcase to the bottom */
+
+/* =========================================
+   HOME
+========================================= */
+
+.pictureBox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
-    height: 34%;              /* or adjust as needed */
-    background-color: white;
-}
-
-.button
-{
-    width: auto;               /* let button size fit content */
-    max-width: 90%;            /* optional: prevent it from going too far */
-    border: none;
-    color: white;
-    text-decoration: none;
-    display: inline-block;
-    font-size: clamp(10px, 1vw, 15px);
-    margin: 1vh 0;
-    cursor: pointer;
-}
-
-.sideBySideButtons {
-    display: flex;              /* put buttons in a row */
-    justify-content: center;    /* center the row in the menu box */
-    gap: 10px;                  /* spacing between buttons */
-    margin: 2vh 0;              /* vertical spacing around the row */
-}
-
-.sideBySideButtons .button {
-    flex: 1 1 auto;
-    text-align: center;
-    padding: 10px 20px;          /* gives the button some space */
-    font-size: 1.2em;            /* slightly larger text */
-    color: white;                /* text color */
-    border: 2px solid white;     /* the outline */
-    border-radius: 8px;           /* rounded corners */
-    background-color: transparent; /* transparent so outline stands out */
-    transition: all 0.3s ease;    /* smooth hover transition */
-    cursor: pointer;
-}
-
-.sideBySideButtons .button:hover {
-    background-color: white;      /* fill on hover */
-    color: black;                 /* text changes color */
-    transform: scale(1.05);       /* subtle zoom effect */
-}
-
-.bottomButton{
-    position: absolute; /* Absolute positioning within the box */
-    bottom: 0; /* Distance from the bottom of the box */
-    left: 50%; /* Center horizontally within the box */
-    transform: translateX(-50%);
-    width: 100%; /* Your existing styling */
-    /*background-color: deepskyblue;*/
-    border: none;
-    color: white;
-    padding: 5% 0;
-    font-size: clamp(24px, 2vw, 42px);
-    text-decoration: none;
-    display: inline-block;
-    margin: 0; /* Override margin to avoid affecting the absolute position */
-    cursor: pointer;
-}
-
-.button:hover, .bottomButton:hover {
-    /*background-color: blue;*/
-    color: black;
+    height: 100vh;
+    padding: 30px;
 }
 
 .logoText {
-    width: 65%;
-    height: 400px;
+    width: 100%;
+    height: 110vh;
     background-image: url("Images/LogoTextSnake.png");
     background-repeat: no-repeat;
-    background-size: contain;
-    background-position: center center;
+    background-position: center;
+    background-size: 105% auto;
 }
 
-.socialMediaContainer{
-
-    width: 100%;
-    height: 70px;
-    margin: 0;
+.studioLabel {
+    position: absolute;
+    top: 35px;
+    left: 45px;
+    z-index: 3;
     display: flex;
-    justify-content: center; /* center horizontally */
-    align-items: center;     /* center vertically */
+    align-items: center;
+    gap: 9px;
+    padding: 11px 15px;
+    color: var(--color-white);
+    background: var(--studio-box-label-bg);
+    border: 1px solid var(--studio-box-border);
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    box-shadow: 0 5px 18px var(--color-shadow-dark);
+}
+
+.studioLabelDot {
+    width: 7px;
+    height: 7px;
+    background: var(--color-orange);
+    border-radius: 50%;
+    box-shadow: 0 0 9px var(--color-orange-glow);
+}
+
+.labelSeparator {
+    color: var(--color-orange);
+}
+
+
+/* =========================================
+   MAIN MENU
+========================================= */
+
+.menuBox {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    bottom: 24px;
+    z-index: 10;
+    width: 33.333%;
+    max-width: 500px;
+    min-width: 310px;
+    padding: 25px;
+    overflow-y: auto;
+    color: var(--color-white);
+    background: var(--background-color);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 9px;
+    box-shadow: 0 15px 45px var(--color-shadow-medium);
+    transform: translateX(0);
+    transition: transform 0.5s ease;
+}
+
+    .menuBox.hidden {
+        transform: translateX(calc(100% + 35px));
+    }
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100%;
+}
+
+.menuWelcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.menuLogo {
+    width: 115px;
+    height: 115px;
+    object-fit: contain;
+}
+
+.introText {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 32px;
+    line-height: 1.4;
+    color: var(--color-white);
+    font-weight: normal;
+    margin: 4px 0;
     padding: 0;
 }
 
+    .introText .greenText {
+        color: var(--color-green-text);
+    }
 
 
+/* =========================================
+   MENU BUTTONS
+========================================= */
 
-.socialButton {
-     width: 100px;
-    height: 100px;
-    margin: 0 10px;        /* spacing between buttons */
+.sideBySideButtons {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    position: relative;     /* keep relative for hover image positioning */
-
-}
-
-.socialButton img 
-{
-    max-width: 80%;
-    height: auto; 
-    transition: opacity 0.3s;
-}
-
-.socialButton:hover img.default {
-    opacity: 0;
-}
-
-.socialButton img.hover {
-    position: absolute;
-    opacity: 0;
-    max-width: 80%;
-    height: auto;
-}
-
-.socialButton:hover img.hover {
-    opacity: 1;
-}
-
-/* Left icon container */
-.constructionIcon img {
-    position: absolute;
-    width: 70%;
-    height: 70px;
-    /*background-color: darkgray;*/
-    margin: 0;
-    bottom: 1%;
-    display: flex;
- /* Align items to the right */
-    align-items: center; /* Center items vertically */
-    padding-left: 10px; /* Optional: add some padding to the right */
-}
-
-
-.centerBox {
-    width: 90%;
-    height: 90%;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-	display: flex;
-    flex-direction: column;   /* important */
-    align-items: flex-start;  /* stops vertical stretching */
-	justify-content: center;
-}
-
-
-
-.menuText {
+    flex-direction: column;
+    gap: 8px;
     width: 100%;
-    color: white;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 3vw;       /* same as your buttons */
-    margin: 3vh 0;
-    padding: 1% 0;
-    cursor: default;      /* not clickable */
-} 
-
-.newsButton {
-    background-color: #4CAF50;
-    color: white;
-    padding: 6px 12px;
-    text-decoration: none;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    transition: background 0.2s;
 }
 
-.newsBox {
-    background: linear-gradient(145deg, #1b1b1b, #222);
-    border: 1px solid #2f2f2f;
-    border-radius: 12px;
-    padding: 18px;
-    margin-bottom: 20px;
-    color: #eaeaea;
+    .sideBySideButtons .button {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 66px;
+        padding: 12px 15px;
+        color: var(--color-white);
+        text-align: left;
+        background: transparent;
+        border: 1px solid var(--color-border-subtle);
+        border-radius: 8px;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
 
-    /* subtle depth */
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        .sideBySideButtons .button:hover {
+            background: var(--main-menu-button-hover);
+            transform: translateX(3px);
+        }
 
-    /* smooth hover effect */
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-	
-	width: 55%;
-    max-width: 500px;
-    margin: 20px auto;
-
-    position: relative;
-    transition: transform 0.3s ease;
+.buttonText {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
 }
 
-.newsBox:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6);
+    .buttonText strong {
+        font-size: 17px;
+        font-weight: 600;
+    }
+
+    .buttonText small {
+        color: var(--color-text-subtle);
+        font-size: 11px;
+    }
+
+.buttonArrow {
+    margin-left: 10px;
+    font-size: 22px;
 }
 
 
-/* HEADER */
-.newsHeader {
+/* =========================================
+   MENU TRAILER
+========================================= */
+
+.showcase {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 28px;
+}
+
+    .showcase h3 {
+        margin: 0 0 12px;
+        color: var(--color-white);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 23px;
+        font-weight: normal;
+    }
+
+.videoFrame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--color-black);
+}
+
+    .videoFrame iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+.videoCaption {
     display: flex;
     justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+    color: var(--color-text-muted);
+    font-size: 11px;
+}
+
+    .videoCaption a {
+        color: var(--color-white);
+        text-decoration: none;
+    }
+
+.socialMediaContainer {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-border-gray);
+}
+
+    .socialMediaContainer a,
+    .socialMediaContainer button {
+        padding-right: 10px;
+        color: var(--color-white);
+        font-size: 12px;
+        text-decoration: none;
+        background: none;
+        border: none;
+    }
+
+        .socialMediaContainer a:hover,
+        .socialMediaContainer button:hover {
+            opacity: 0.7;
+        }
+
+
+/* =========================================
+   HAMBURGER
+========================================= */
+
+.menuToggleButton {
+    position: fixed;
+    top: 24px;
+    right: 20px;
+    z-index: 20;
+    display: none;
     align-items: center;
-
-    border-bottom: 1px solid #2a2a2a;
-    padding-bottom: 8px;
-    margin-bottom: 12px;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    color: var(--color-white);
+    font-size: 30px;
+    background: var(--background-color);
+    border: 2px solid var(--color-white);
+    border-radius: 10px;
 }
 
-.newsHeader h3 {
-    margin: 0;
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: #ffffff;
+    .menuToggleButton:hover {
+        background: var(--main-menu-button-hover);
+    }
+
+
+/* =========================================
+   OUR GAMES
+========================================= */
+
+#GamesSection {
+    padding: 18px 85px 18px 22px;
 }
 
+    #GamesSection .centerBox {
+        width: 100%;
+        max-width: 1250px;
+    }
 
-/* BODY */
-.newsBody {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: #cfcfcf;
-	max-width: 500px;
-}
-
-
-/* BUTTON (top right) */
-.newsButton {
-    background: linear-gradient(145deg, #4caf50, #3e9442);
-    border: none;
-    border-radius: 6px;
-    padding: 6px 12px;
-
-    color: white;
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: 500;
-
-    transition: all 0.2s ease;
-}
-
-.newsButton:hover {
-    background: linear-gradient(145deg, #5ecf63, #45a049);
-    box-shadow: 0 0 8px rgba(76, 175, 80, 0.6);
-}
-
-.aboutCard {
-	position: absolute;
-    background: linear-gradient(145deg, #1b1b1b, #222);
-    border: 1px solid #2f2f2f;
-    border-radius: 12px;
-    padding: 18px;
-    margin: 20px auto;
-
+.gameCard {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 48%) minmax(0, 52%);
+    gap: 22px;
+    align-items: stretch;
     width: 100%;
-    max-width: 500px;
+    max-width: 1250px;
+    max-height: 850px;
+    margin: 0 auto;
+    padding: 22px 26px;
+    overflow: hidden;
+    color: var(--color-white);
+    background: var(--background-color);
+    border: 1px solid var(--color-border-light);
+    border-radius: 14px;
+    box-shadow: 0 12px 35px var(--color-shadow-heavy);
+}
 
-    color: #eaeaea;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-	
-	display: flex;
+
+/* LEFT SIDE */
+
+.gameArt {
+    display: flex;
     flex-direction: column;
-}
-.aboutCard:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6);
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    min-width: 0;
+    height: 100%;
+    padding: 0 8px;
 }
 
+.gameLogo {
+    display: block;
+    width: 100%;
+    max-width: 570px;
+    max-height: 47%;
+    object-fit: contain;
+}
 
-/* HEADER LAYOUT */
-.aboutHeader {
+.gameTrailer {
+    width: 100%;
+    max-width: 515px;
+    padding: 11px;
+    background: var(--color-shadow-medium);
+    border: 1px solid var(--color-border-light);
+    border-radius: 9px;
+}
+
+.gameTrailerHeader {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-bottom: 12px;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 9px;
+}
+
+    .gameTrailerHeader h3 {
+        margin: 0;
+        color: var(--color-white);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 21px;
+        font-weight: normal;
+    }
+
+    .gameTrailerHeader span {
+        color: var(--color-text-subtle);
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+.gameTrailer .videoFrame {
+    border-radius: 5px;
 }
 
 
-/* IMAGE */
-.aboutImg {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #3a3a3a;
+/* =========================================
+   OUR GAMES — RIGHT SIDE
+========================================= */
+
+.gameInfo {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    height: 100%;
+    padding: 30px 12px 14px 6px;
 }
 
-
-/* NAME + ROLE */
-.aboutTitle h3 {
-    margin: 0;
-    font-size: 1.2rem;
-    color: #fff;
+.gameDescription {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 570px;
 }
 
-.aboutTitle .role {
-    margin: 2px 0 0 0;
-    font-size: 0.9rem;
-    color: #aaa;
+.greenText {
+    color: var(--color-green-text);
 }
 
+.gameLabel {
+    color: var(--color-text-green);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
 
-/* BODY */
-.aboutBody {
-    font-size: 0.95rem;
+.gameInfo h2 {
+    margin: 14px 0 24px;
+    color: var(--color-white);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 3vw, 43px);
+    font-weight: normal;
+    line-height: 1.13;
+}
+
+.gameInfo p {
+    margin: 0 0 18px;
+    color: var(--color-text-secondary);
+    font-size: clamp(14px, 1.15vw, 16px);
     line-height: 1.6;
-    color: #cfcfcf;
-    margin-bottom: 14px;
 }
 
 
-/* BUTTON */
-.aboutButton {
+/* =========================================
+   DEVELOPMENT / RELEASE + DRAGON
+========================================= */
+
+.gameDetails {
+    position: relative;
+    display: grid;
+    grid-template-columns: 225px minmax(0, 1fr);
+    align-items: end;
+    gap: 12px;
+    flex: 1;
+    min-height: 170px;
+    margin-top: 12px;
+}
+
+.gameFacts {
+    display: flex;
+    flex-direction: column;
+    align-self: end;
+    gap: 10px;
+    width: 225px;
+    margin: 0 0 18px;
+}
+
+.gameFact {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 13px 16px;
+    background: var(--background-color);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 7px;
+}
+
+    .gameFact strong {
+        color: var(--color-text-green);
+        font-size: 11px;
+    }
+
+    .gameFact span {
+        color: var(--color-white);
+        font-size: 14px;
+    }
+
+    .gameFact:nth-child(1) {
+        background: var(--color-blue-bg);
+        border: 1px solid var(--color-blue-border);
+        color: var(--color-blue-text);
+    }
+
+    .gameFact:nth-child(2) {
+        background: var(--color-pink-bg);
+        border: 1px solid var(--color-pink-border);
+        color: var(--color-pink-text);
+    }
+
+
+
+
+/* DRAGON BESIDE THE BOXES */
+
+.gameDragon {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+    display: block;
+    width: 70%;
+    height: auto;
+    object-fit: contain;
+    object-position: center bottom;
+    pointer-events: none;
+    transform: translate(60px, 110px);
+}
+
+
+/* =========================================
+   DIVIDER + LINKS
+========================================= */
+
+.gameFooter {
+    position: relative;
+    z-index: 3;
+    flex-shrink: 0;
+    width: 100%;
+    margin-top: 0;
+}
+
+.gameDivider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient( to right, var(--color-border-subtle), var(--color-border-light), var(--color-border-subtle) );
+}
+
+.gameLinks {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+    padding: 20px 0 0;
+}
+
+.gameButton {
     display: inline-block;
-    background: linear-gradient(145deg, #66c0f4, #417a9b);
-    color: white;
-    padding: 6px 12px;
-    border-radius: 6px;
+    padding: 12px 16px;
+    color: var(--color-white);
+    font-size: 13px;
     text-decoration: none;
-    font-size: 0.85rem;
-
-    transition: 0.2s;
+    white-space: nowrap;
+    border: 1px solid var(--color-white);
+    border-radius: 6px;
+    background: rgba(255,255,255,0.04);
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
-.aboutButton:hover {
-    box-shadow: 0 0 8px rgba(102,192,244,0.6);
+    .gameButton:hover {
+        color: var(--color-text-dark);
+        background: var(--color-white);
+    }
+
+.gameButtonSecondary {
+    color: var(--color-blue-text);
+    border-color: var(--color-blue-border);
 }
 
-.aboutCard.left .aboutHeader {
-    flex-direction: row;
+    .gameButtonSecondary:hover {
+        color: var(--color-text-dark);
+        background: var(--color-blue-text);
+    }
+
+
+/* =========================================
+   ABOUT US
+========================================= */
+
+#AboutUsSection .centerBox {
+    display: grid;
+    grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+    align-items: center;
+    gap: 18px;
+    max-width: 1350px;
 }
 
-/* IMAGE RIGHT */
-.aboutCard.right .aboutHeader {
-    flex-direction: row-reverse;
+.aboutPeople {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    min-width: 0;
 }
 
-/* Align text depending on side */
-.aboutCard.right .aboutTitle {
-    text-align: right;
+
+/* SOLID CARDS + SIMPLE NEWS-STYLE HOVER */
+
+.aboutCard {
+    position: relative;
+    display: block;
+    padding: 17px;
+    color: var(--color-white);
+    background: var(--about-box-bg);
+    border: 1px solid var(--about-box-border);
+    border-radius: 11px;
+    box-shadow: 0 6px 18px var(--color-shadow-strong);
+    transform-origin: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 #card1 {
-    left: 20%;
-    top: 25%;
-    transform: translate(-50%, -50%);
+    margin-right: 5px;
+    transform: rotate(-2deg);
 }
 
 #card2 {
-    left: 81%;
-    top: 38%;
-    transform: translate(-50%, -50%);
+    margin-left: 5px;
+    transform: rotate(2deg);
 }
+
+#card3 {
+    transform: rotate(-1deg);
+    background: linear-gradient( 145deg, var(--green-box-bg), var(--green-box-bg-dark) );
+    border-color: var(--green-box-border);
+}
+
+    /* Exactly the same simple hover style as News */
+
+    #card1:hover,
+    #card2:hover,
+    #card3:hover {
+        z-index: 3;
+        transform: rotate(0deg) translateY(-4px);
+        box-shadow: 0 8px 18px var(--color-shadow-hover);
+    }
+
+.aboutHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    list-style: none;
+}
+
+    .aboutHeader::-webkit-details-marker {
+        display: none;
+    }
+
+    .aboutHeader::marker {
+        content: "";
+    }
+
+.aboutImg {
+    flex-shrink: 0;
+    width: 78px;
+    height: 78px;
+    border: 2px solid var(--color-border-gray);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.aboutTitle {
+    flex: 1;
+    min-width: 0;
+}
+
+    .aboutTitle h3 {
+        margin: 0 0 6px;
+        color: var(--color-white);
+        font-size: 17px;
+    }
+
+    .aboutTitle .role {
+        margin: 2px 0;
+        color: var(--color-text-subtle);
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+.aboutExpand {
+    color: var(--color-blue-button);
+    font-size: 24px;
+    transition: transform 0.2s ease;
+}
+
+.aboutCard[open] .aboutExpand {
+    transform: rotate(45deg);
+}
+
+.aboutBody {
+    margin-top: 12px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+    .aboutBody p {
+        margin: 0 0 9px;
+    }
 
 .contactLinks {
     display: flex;
-    gap: 10px;
     flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
 }
 
-.contactLinks.left{
-	align-self: flex-end;
+    .contactLinks.left {
+        justify-content: flex-end;
+    }
+
+    .contactLinks.right {
+        justify-content: flex-start;
+    }
+
+.aboutButton {
+    display: inline-block;
+    padding: 8px 13px;
+    color: var(--color-white);
+    font-size: 13px;
+    text-decoration: none;
+    background: linear-gradient( 145deg, var(--color-blue-button), var(--color-blue-button-dark) );
+    border: none;
+    border-radius: 6px;
 }
 
-.contactLinks.right{
-	align-self: flex-start;
+    .aboutButton:hover {
+        box-shadow: 0 0 8px var(--color-blue-button-glow);
+    }
+
+.internIcon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    color: var(--color-green-text);
+    font-size: 28px;
+    background: var(--color-green-bg);
+    border: 1px solid var(--color-green-border);
+    border-radius: 50%;
+}
+
+#card3 .aboutTitle h3,
+#card3 .aboutExpand {
+    color: var(--color-text-green);
+}
+
+
+/* =========================================
+   STUDIO VALUES
+========================================= */
+
+.studioValues {
+    min-width: 0;
+    padding: 18px;
+    color: var(--color-white);
+    background: var(--background-color);
+    border: 1px solid var(--color-border-light);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px var(--color-shadow-strong);
+}
+
+.studioValuesHeader {
+    margin-bottom: 10px;
+}
+
+.studioEyebrow {
+    margin: 0 0 5px;
+    color: var(--color-gold);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.2em;
+}
+
+.studioValuesHeader h2 {
+    margin: 0 0 5px;
+    color: var(--color-white);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: normal;
+}
+
+    .studioValuesHeader h2 span {
+        color: var(--color-gold);
+    }
+
+.studioValuesHeader > p:last-child {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.studioVision {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 12px 0;
+    padding: 12px 15px;
+    background: var(--color-orange-gradient);
+    border: 1px solid var(--color-gold-border);
+    border-left: 4px solid var(--color-gold);
+    border-radius: 8px;
+}
+
+.visionIcon {
+    flex-shrink: 0;
+    color: var(--color-gold);
+    font-size: 30px;
+}
+
+.studioVision h3 {
+    margin: 0 0 4px;
+    color: var(--color-gold);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.studioVision p {
+    margin: 0;
+    color: var(--color-white);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.35;
+}
+
+.studioPillars {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.studioPillar {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .studioPillar:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 16px var(--color-shadow-medium);
+    }
+
+.pillarIcon {
+    flex-shrink: 0;
+    font-size: 22px;
+}
+
+.studioPillar h3 {
+    margin: 0 0 5px;
+    color: var(--color-white);
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.studioPillar p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.studioPillar:nth-child(1) {
+    background: var(--color-blue-bg);
+    border-color: var(--color-blue-border);
+}
+
+    .studioPillar:nth-child(1) h3 {
+        color: var(--color-blue-text);
+    }
+
+.studioPillar:nth-child(2) {
+    background: var(--color-green-bg);
+    border-color: var(--color-green-border);
+}
+
+    .studioPillar:nth-child(2) h3 {
+        color: var(--color-green-text);
+    }
+
+.studioPillar:nth-child(3) {
+    background: var(--color-pink-bg);
+    border-color: var(--color-pink-border);
+}
+
+    .studioPillar:nth-child(3) h3 {
+        color: var(--color-pink-text);
+    }
+
+.studioPillar:nth-child(4) {
+    background: var(--color-purple-bg);
+    border-color: var(--color-purple-border);
+}
+
+    .studioPillar:nth-child(4) h3 {
+        color: var(--color-purple-text);
+    }
+
+/* =========================================
+   NEWS & COMMUNITY
+========================================= */
+
+.newsLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 35px;
+    width: 100%;
+}
+
+.newsColumn,
+.communityColumn {
+    min-width: 0;
+}
+
+.columnTitle {
+    display: inline-block;
+    margin: 0 0 15px;
+    padding: 9px 16px;
+    color: var(--color-text-dark);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px;
+    font-weight: normal;
+    background: rgba(245,241,225,0.94);
+    border-radius: 8px;
+    box-shadow: 0 5px 14px var(--color-shadow-soft);
+}
+
+
+/* =========================================
+   NEWS CARDS
+========================================= */
+
+.newsBox {
+    position: relative;
+    width: calc(100% - 25px);
+    margin: 12px 0 18px;
+    padding: 15px;
+    color: var(--color-text-primary);
+    background: var(--background-color);
+    border: 1px solid var(--color-border-dark);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--color-shadow-strong);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+    .newsBox:nth-of-type(1) {
+        margin-left: 15px;
+        transform: rotate(-2deg);
+    }
+
+    .newsBox:nth-of-type(2) {
+        transform: rotate(2deg);
+    }
+
+    .newsBox:nth-of-type(3) {
+        margin-left: 12px;
+        transform: rotate(-1deg);
+    }
+
+    .newsBox:hover {
+        z-index: 2;
+        transform: rotate(0deg) translateY(-4px);
+        box-shadow: 0 8px 18px var(--color-shadow-hover);
+    }
+
+.newsHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-border-divider);
+}
+
+    .newsHeader h3 {
+        margin: 0;
+        color: var(--color-white);
+        font-size: 16px;
+    }
+
+.newsBody {
+    color: var(--color-text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+    .newsBody p {
+        margin: 0 0 8px;
+    }
+
+.newsButton {
+    display: inline-block;
+    flex-shrink: 0;
+    padding: 7px 12px;
+    color: var(--color-white);
+    font-size: 12px;
+    text-decoration: none;
+    background: linear-gradient( 145deg, var(--color-green-button), var(--color-green-button-dark) );
+    border: none;
+    border-radius: 6px;
+}
+
+    .newsButton:hover {
+        background: var(--color-green-button-hover);
+    }
+
+
+/* =========================================
+   COMMUNITY
+========================================= */
+
+.communityBox {
+    position: relative;
+    width: 100%;
+    padding: 22px 22px 72px;
+    overflow: hidden;
+    color: var(--color-text-primary);
+    background: var(--community-box-bg);
+    border: 1px solid var(--community-box-border);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px var(--color-shadow-strong);
+}
+
+    .communityBox h3 {
+        margin: 0 0 12px;
+        color: var(--color-white);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 24px;
+        font-weight: normal;
+    }
+
+    .communityBox p {
+        margin: 0 0 11px;
+        color: var(--color-text-muted);
+        font-size: 13px;
+        line-height: 1.55;
+    }
+
+
+/*
+   TEXT WRAPPING AREA
+
+   The text flows normally until it reaches the
+   spacer. The spacer reserves the bottom-left
+   area where the absolutely positioned dragon
+   is drawn.
+
+   That keeps the dragon visually at the bottom
+   WITHOUT making the text start above it.
+*/
+
+.communityText {
+    display: flow-root;
+    position: relative;
+    z-index: 1;
+}
+
+.communityDragonSpacer {
+    float: left;
+    width: 180px;
+    height: 95px;
+    margin: 0 14px 0 -14px;
+    shape-outside: polygon( 10% 100%, 0% 65%, 12% 30%, 45% 8%, 80% 0%, 100% 18%, 90% 100% );
+    shape-margin: 8px;
+}
+
+/*
+   Actual dragon is attached to the bottom-left
+   edge of the COMMUNITY BOX, not to the text.
+*/
+
+.communityDragon {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    z-index: 2;
+    width: 210px;
+    height: auto;
+    max-height: 205px;
+    object-fit: contain;
+    object-position: bottom left;
+    pointer-events: none;
+}
+
+
+/* DISCORD BUTTON BOTTOM-RIGHT */
+
+.communityLinks {
+    position: absolute;
+    right: 20px;
+    bottom: 18px;
+    z-index: 3;
+}
+
+.communityButton {
+    display: inline-block;
+    padding: 11px 16px;
+    color: var(--color-white);
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+    background: linear-gradient( 145deg, var(--color-green-button), var(--color-green-button-dark) );
+    border-radius: 6px;
+}
+
+    .communityButton:hover {
+        background: var(--color-green-button-hover);
+    }
+
+
+/* =========================================
+   EMAIL CONFIRMATION
+========================================= */
+
+.emailMessage {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    z-index: 100;
+    padding: 12px 18px;
+    color: var(--color-black);
+    background: var(--color-white);
+    border-radius: 6px;
+    box-shadow: 0 4px 16px var(--color-shadow-medium);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 20px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+    .emailMessage.visible {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+
+/* =========================================
+   COMMUNITY SHOWCASE
+========================================= */
+
+.communityShowcase {
+    position: relative;
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 24px 28px 30px;
+    box-sizing: border-box;
+    isolation: isolate;
+    background: var(--background-color);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 12px;
+}
+
+/* HEADING */
+
+.communityHeading {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin-bottom: 24px;
+}
+
+.communityLabel {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--color-text-green);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.communityHeading h2 {
+    margin: 0 0 12px;
+    color: var(--color-white);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    font-weight: normal;
+    line-height: 1.15;
+}
+
+.communityHeading .greenText {
+    font-style: italic;
+}
+
+.communityHeading p {
+    max-width: 580px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* FEATURE CARDS */
+
+.communityFeatures {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.communityFeature {
+    min-height: 158px;
+    padding: 19px 18px;
+    box-sizing: border-box;
+    background: var(--background-color);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 9px;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+    .communityFeature:hover {
+        background: var(--community-box-accent);
+        border-color: var(--community-box-accent-border);
+        transform: translateY(-3px);
+    }
+
+.communityFeatureIcon {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--color-text-green);
+    font-size: 24px;
+    line-height: 1;
+}
+
+.communityFeature h3 {
+    margin: 0 0 9px;
+    color: var(--color-white);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.communityFeature p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.communityFeature:nth-child(1) {
+    background: var(--color-blue-bg);
+    border: 1px solid var(--color-blue-border);
+}
+
+    .communityFeature:nth-child(1) h3 {
+        color: var(--color-blue-text);
+    }
+
+.communityFeature:nth-child(2) {
+    background: var(--color-green-bg);
+    border: 1px solid var(--color-green-border);
+}
+
+    .communityFeature:nth-child(2) h3 {
+        color: var(--color-green-text);
+    }
+
+.communityFeature:nth-child(3) {
+    background: var(--color-pink-bg);
+    border: 1px solid var(--color-pink-border);
+}
+
+    .communityFeature:nth-child(3) h3 {
+        color: var(--color-pink-text);
+    }
+
+
+/* DISCORD INVITATION */
+
+.communityInvite {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 105px;
+    padding: 20px 24px;
+    padding-right: 190px;
+    box-sizing: border-box;
+    background: var(--color-orange-gradient);
+    border: 1px solid var(--community-box-accent-border);
+    border-radius: 9px;
+}
+
+.communityInviteText h3 {
+    margin: 0 0 7px;
+    color: var(--color-white);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: normal;
+}
+
+.communityInviteText p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 13px;
+}
+
+.communityJoinButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 13px 19px;
+    background: var(--color-text-green);
+    border: 1px solid var(--color-text-green);
+    border-radius: 6px;
+    color: var(--color-text-dark);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+    .communityJoinButton:hover {
+        background: var(--color-green-button-hover);
+        transform: translateY(-2px);
+    }
+
+/* LITTLE DRAGON */
+
+.communityShowcaseDragon {
+    position: absolute;
+    right: -4px;
+    bottom: 2px;
+    z-index: 3;
+    width: 260px;
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+    filter: drop-shadow(0 12px 15px var(--color-shadow-soft));
+    transform: scaleX(-1);
 }

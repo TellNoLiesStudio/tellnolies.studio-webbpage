@@ -1,0 +1,104 @@
+:root {
+    /* =========================
+       BOX COLORS — BLUE
+    ========================= */
+    --color-blue-bg: rgba(77, 160, 216, 0.17);
+    --color-blue-border: rgba(103, 190, 248, 0.4);
+    --color-blue-text: #88d4ff;
+    /* =========================
+       BOX COLORS — GREEN
+    ========================= */
+    --color-green-bg: rgba(95, 185, 113, 0.17);
+    --color-green-border: rgba(130, 220, 145, 0.4);
+    --color-green-text: #9be6a4;
+    /* =========================
+       BOX COLORS — PINK
+    ========================= */
+    --color-pink-bg: rgba(213, 103, 151, 0.17);
+    --color-pink-border: rgba(241, 136, 181, 0.4);
+    --color-pink-text: #ffacd0;
+    /* =========================
+       BOX COLORS — PURPLE
+    ========================= */
+    --color-purple-bg: rgba(150, 113, 219, 0.17);
+    --color-purple-border: rgba(186, 152, 244, 0.4);
+    --color-purple-text: #cdb0ff;
+    /* =========================
+       ABOUT BOX
+    ========================= */
+    --about-box-bg: #1b1b1b;
+    --about-box-bg-light: #292929;
+    --about-box-border: #444444;
+    /* =========================
+       GREEN BOX
+    ========================= */
+    --green-box-bg: #283326;
+    --green-box-bg-dark: #202820;
+    --green-box-border: rgba(155, 230, 164, 0.4);
+    /* =========================
+       STUDIO BOX
+    ========================= */
+    --studio-box-bg: #242321;
+    --studio-box-bg-dark: #1b211e;
+    --studio-box-label-bg: rgba(25, 29, 25, 0.88);
+    --studio-box-border: rgba(255, 255, 255, 0.18);
+    /* =========================
+       COMMUNITY BOX
+    ========================= */
+    --community-box-bg: #121916;
+    --community-box-bg-light: rgba(255, 255, 255, 0.065);
+    --community-box-border: rgba(255, 255, 255, 0.12);
+    --community-box-accent: rgba(184, 211, 174, 0.10);
+    --community-box-accent-border: rgba(184, 211, 174, 0.35);
+    /* =========================
+       GENERAL BACKGROUNDS
+    ========================= */
+    --background-color: #1e1e1e;
+    --main-menu-button-hover: #323232;
+    --color-page-bg: #2d5527;
+    /* =========================
+       TEXT COLORS
+    ========================= */
+    --color-text-primary: #eaeaea;
+    --color-text-secondary: #dedede;
+    --color-text-muted: #cfcfcf;
+    --color-text-subtle: #bcbcbc;
+    --color-text-green: #b8d3ae;
+    --color-text-dark: #1d251b;
+    --color-white: #ffffff;
+    --color-black: #000000;
+    /* =========================
+       BUTTON COLORS
+    ========================= */
+    --color-blue-button: #66c0f4;
+    --color-blue-button-dark: #417a9b;
+    --color-blue-button-glow: rgba(102, 192, 244, 0.6);
+    --color-green-button: #4caf50;
+    --color-green-button-dark: #3e9442;
+    --color-green-button-hover: #5ecf63;
+    /* =========================
+       ORANGE / GOLD
+    ========================= */
+    --color-orange: #d98b4b;
+    --color-orange-glow: rgba(217, 139, 75, 0.65);
+    --color-orange-gradient: linear-gradient( 120deg, rgba(213, 126, 52, 0.3), rgba(235, 181, 89, 0.12) );
+    --color-gold: #ffbc73;
+    --color-gold-border: rgba(255, 188, 115, 0.45);
+    /* =========================
+       BORDERS & DIVIDERS
+    ========================= */
+    --color-border-subtle: rgba(255, 255, 255, 0.12);
+    --color-border-light: rgba(255, 255, 255, 0.18);
+    --color-border-dark: #2f2f2f;
+    --color-border-divider: #333333;
+    --color-border-gray: #444444;
+    /* =========================
+       SHADOWS
+    ========================= */
+    --color-shadow-soft: rgba(0, 0, 0, 0.18);
+    --color-shadow-dark: rgba(0, 0, 0, 0.25);
+    --color-shadow-medium: rgba(0, 0, 0, 0.28);
+    --color-shadow-strong: rgba(0, 0, 0, 0.4);
+    --color-shadow-heavy: rgba(0, 0, 0, 0.42);
+    --color-shadow-hover: rgba(0, 0, 0, 0.6);
+}
